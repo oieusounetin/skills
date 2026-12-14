@@ -115,4 +115,4 @@ Copie os scripts, renomeie as peças e ajuste no `1_gerar_haori.py` as medidas (
 | Data | Modelo | Estado | Onde |
 |---|---|---|---|
 | 2026-12-14 | Haori estilo Tanjiro (xadrez verde/preto), 3 peças, 90 bones, 5.684 tris | **Aprovado** (v7.1, depois de repintar o topo dos ombros) | `referencias/haori-tanjiro-r6.md`, `exemplos/haori-tanjiro/` |
-| 2026-12-14 | Roupa rosa da Nezuko: quimono asanoha com mangas próprias, obi xadrez, saia em 2 abas, mais o bambu pintado como desenho de criança (7 peças). Cabelo, haori, perneiras e sandálias foram cortados a pedido | Entregue, esperando o Netin aprovar | `referencias/nezuko-r6.md`, `exemplos/nezuko/`, `scripts/nezuko/` |
+| 2026-12-14 | Roupa rosa da Nezuko: quimono asanoha com mangas próprias, obi xadrez, saia em 2 abas, mais o bambu pintado como desenho de criança (7 peças). Cabelo, haori, perneiras e sandálias foram cortados a pedido | **Aprovado** pelo Netin ("esse modelo está aprovado") | `referencias/nezuko-r6.md`, `exemplos/nezuko/`, `scripts/nezuko/` |

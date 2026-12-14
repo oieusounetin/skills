@@ -1,4 +1,6 @@
-# Roupa rosa da Nezuko para R6 (2026-12-14)
+# Roupa rosa da Nezuko para R6 (2026-12-14), APROVADA
+
+> O Netin aprovou esta versão: "esse modelo está aprovado". Ela é a referência. Não mude tamanho, forma nem pintura sem ele pedir.
 
 ## O que o Netin pediu, na ordem (e o que isso ensina)
 
