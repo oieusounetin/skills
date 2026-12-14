@@ -82,6 +82,9 @@ Pegadinhas do pincel (Blender 5.2):
 - Face torta pode ficar sem tinta: procure texels com a cor base intocada e retoque de frente para a face.
 - No modo Solid o contorno de objeto aparece como linha na emenda: não é a textura.
 - PowerShell 5 `Set-Content -Encoding utf8` põe BOM e o Blender recusa o .py; edite com sed ou leia com `utf-8-sig`.
+- **Visibilidade por peça:** antes de cada ponto da pincelada, um raio (BVH da própria peça) confere se nada da mesma peça está na frente. Sem isso, a tinta atravessa uma mecha ou dobra e suja a de trás. Tape falhas de 1 a 2 pontos depois, senão a linha sai picotada.
+- **Fita crepe por faces:** quando várias partes dividem a textura (tira, sola, ponta do bambu), selecione só as faces daquela parte e ligue `use_paint_mask` durante a camada.
+- **Pincelada que dá a volta (tubo, perneira):** passe o período da volta para o pintor e estenda a linha um pouco além da emenda, senão fica um buraco na emenda.
 
 ## 8. Conferir antes de mostrar
 
@@ -90,6 +93,11 @@ Pegadinhas do pincel (Blender 5.2):
 - `util_revisar_topologia.py`: quads tortos, faces finas, estiramento do padrão.
 - **Triângulos:** meta < 10 mil por peça (o Roblox aceita até 20 mil). Haori: 5.684 no total. Só otimize se precisar e **nunca tirando fileiras que os bones usam**.
 - `3_margem_do_atlas.py` estica a cor da borda 16 px para fora das ilhas (senão o fundo vaza de longe). É acabamento técnico, fora do desenho.
+- **Ilha maior que a textura:** o empacotador tem que recusar (senão ela dá a volta e cobre outra ilha). Rode a checagem de UV em 0..1 depois de gerar.
+- **Antes de caçar defeito, pinte o boneco de teste cor de pele** (`nz_skin_dummy.py`): as cores dele aparecem pelas frestas e parecem tinta errada. E o Netin não aceita nada do rig aparecendo.
+- **Quina reta do corpo x quina redonda da roupa:** a distância do centro da curva até a quina do corpo tem que ser menor que (raio − espessura), senão a quina fura o pano. Rode o teste de frestas por raio (`nz_expo2.py`); a meta é 0.
+- **Mega conferência:** frestas por raio + peças entrando (`nz_clip3.py`) + 22 fotos com faces do avesso escondidas (`mega.ps1`), olhando foto por foto.
+- **Atravessamento:** teste com BVH se uma peça entra na outra (cabelo na gola, cordão na cabeça) e no quadro parado (pare o play antes de trocar de quadro).
 
 ## 9. Exportar para o Roblox
 
@@ -98,6 +106,8 @@ Pegadinhas do pincel (Blender 5.2):
 
 ## 10. Para uma roupa nova
 
+**Não mude o tamanho de uma peça já aprovada** (o haori da Nezuko ficou grande e foi rejeitado). Para um personagem com várias peças, use o pintor de vários jobs em `scripts/nezuko/` (uma textura por grupo de peças).
+
 Copie os scripts, renomeie as peças e ajuste no `1_gerar_haori.py` as medidas (largura, profundidade, alturas da barra e do punho, tamanho do quadrado da estampa) e no `2_pintar_a_mao.py` a paleta, a estampa e o plano de dobras. Mantenha as ideias das seções 5 a 8; elas não são do haori, são do R6.
 
 ## Modelos feitos
@@ -105,3 +115,4 @@ Copie os scripts, renomeie as peças e ajuste no `1_gerar_haori.py` as medidas (
 | Data | Modelo | Estado | Onde |
 |---|---|---|---|
 | 2026-12-14 | Haori estilo Tanjiro (xadrez verde/preto), 3 peças, 90 bones, 5.684 tris | **Aprovado** (v7.1, depois de repintar o topo dos ombros) | `referencias/haori-tanjiro-r6.md`, `exemplos/haori-tanjiro/` |
+| 2026-12-14 | Roupa rosa da Nezuko: quimono asanoha com mangas próprias, obi xadrez, saia em 2 abas, mais o bambu pintado como desenho de criança (7 peças). Cabelo, haori, perneiras e sandálias foram cortados a pedido | Entregue, esperando o Netin aprovar | `referencias/nezuko-r6.md`, `exemplos/nezuko/`, `scripts/nezuko/` |
