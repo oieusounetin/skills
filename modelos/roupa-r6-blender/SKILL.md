@@ -7,6 +7,8 @@ description: Como modelar, pôr bones, pintar à mão no Texture Paint e exporta
 
 Skill viva. Primeiro modelo feito com ela: **haori estilo Tanjiro, aprovado em 2026-12-14** (diário completo em `referencias/haori-tanjiro-r6.md`, fotos em `exemplos/haori-tanjiro/`). Cada modelo novo ganha uma linha em "Modelos feitos" no fim e, se ensinou algo, uma regra aqui.
 
+As pastas `exemplos/` guardam só fotos de prévia. As texturas pintadas e os arquivos de modelo (`.blend`, `.fbx`, `.obj`) **não** vão para este repositório: ficam só na pasta de entrega de cada modelo.
+
 ## 1. Com quem você está falando
 
 - **Netin** (netinho7x). **Fale sempre em português do Brasil, simples, sem jargão.**
